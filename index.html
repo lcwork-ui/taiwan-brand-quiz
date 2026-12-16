@@ -119,49 +119,6 @@
   .again button{flex:1 1 180px;border-radius:16px;padding:15px;font-weight:900;font-size:16.5px}
   .again .primary{border:0;background:var(--accent);color:var(--accent-ink)}
   .again .ghost{border:2px solid var(--line);background:var(--card);color:var(--ink)}
-  .bank-btn{width:100%;margin-top:12px;border:2px solid var(--line);border-radius:16px;padding:14px;
-    background:var(--chip);color:var(--ink);font-size:16.5px;font-weight:900;letter-spacing:.04em}
-  .bank-btn small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:3px;letter-spacing:0}
-  .bank-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
-  .bank-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,6vw,34px);font-weight:900;margin:0}
-  .bank-head .count{color:var(--muted);font-weight:700;font-size:14px}
-  .back-btn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-    padding:9px 16px;font-weight:900}
-  .bank-note{color:var(--muted);line-height:1.7;font-size:14px;margin:6px 0 14px}
-  .bank-note b{color:var(--ink)}
-  .bank-tools{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);
-    border-radius:16px;box-shadow:var(--shadow);padding:12px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .bank-tools input{border:2px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--chip);
-    color:var(--ink);font-size:16px;font-weight:700;min-height:48px}
-  .bank-tools input:focus{outline:none;border-color:var(--accent)}
-  #bank-search{flex:2 1 180px;min-width:0}
-  #bank-jump{flex:0 1 110px;min-width:0}
-  .bank-tools button{border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;
-    padding:10px 14px;font-weight:900;min-height:48px}
-  .bank-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
-  #bank-status{flex:1 1 100%;color:var(--muted);font-size:13px;font-weight:700}
-  .bank-grid{display:grid;gap:16px;grid-template-columns:1fr}
-  @media(min-width:720px){.bank-grid{grid-template-columns:1fr 1fr}}
-  .bank-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
-    overflow:hidden;scroll-margin-top:150px}
-  .bank-card.flash{outline:3px solid var(--accent);outline-offset:2px}
-  .bank-card header{display:flex;align-items:center;gap:10px;padding:13px 15px 11px;flex-wrap:wrap}
-  .bank-no{flex:0 0 auto;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 11px;
-    font-weight:900;font-size:13.5px}
-  .bank-name{font-size:18px;font-weight:900}
-  .bank-cat{color:var(--muted);font-size:13px;font-weight:700}
-  .bank-photo{display:block;width:100%;padding:0;border:0;background:#1a1a1a;position:relative;min-height:0}
-  .bank-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-  .bank-state{position:absolute;left:10px;bottom:10px;background:rgba(12,16,20,.78);color:#fff;
-    border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;pointer-events:none}
-  .bank-state b{color:#ffd23f}
-  .bank-card footer{margin:0;max-width:none;padding:11px 15px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .bank-toggle{display:flex;gap:6px}
-  .bank-toggle button{border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;
-    padding:7px 14px;font-weight:900;font-size:13.5px;min-height:40px}
-  .bank-toggle button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--card)}
-  .bank-hint{color:var(--muted);font-size:12.5px}
-  .bank-empty{text-align:center;color:var(--muted);padding:36px 10px;font-weight:700;line-height:1.8}
   .hidden{display:none !important}
   footer{max-width:760px;margin:26px auto 0;color:var(--muted);font-size:12.5px;line-height:1.7}
   footer details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
@@ -195,7 +152,6 @@
         <button type="button" data-len="20" aria-pressed="false">20 題<small>完整挑戰，題庫共 90 家</small></button>
       </div>
       <button type="button" class="start-btn" id="start-btn">開始猜招牌</button>
-      <button type="button" class="bank-btn" id="bank-btn">📋 題庫總覽（檢查用）· 共 90 家<small>逐題看全部題目，點照片切換題目版／原圖對照，檢查不合格的</small></button>
       <div class="rules"><span>每題 25 秒，越快分越高</span><span>連對有加成</span><span>提示會扣分</span></div>
     </div>
   </section>
@@ -248,25 +204,6 @@
         <button type="button" class="ghost" id="home-btn">換玩法 / 題數</button>
       </div>
     </div>
-  </section>
-
-  <section id="screen-bank" class="hidden">
-    <div class="bank-head">
-      <button type="button" class="back-btn" id="bank-back">← 回首頁</button>
-      <h2>題庫總覽</h2>
-      <span class="count" id="bank-count"></span>
-    </div>
-    <p class="bank-note">全部題目依編號排列，方便逐題檢查：<b>修圖是否無瑕</b>（無色塊、無模糊、無殘字）、<b>是否營業中</b>（非鐵門拉下、非熄燈）、<b>店面裝潢是否清楚</b>。點任一張照片（或下方按鈕）即可在題目版與原圖之間切換對照；看到不合格的，記下編號與品牌名回報即可。</p>
-    <div class="bank-tools">
-      <input id="bank-search" type="search" placeholder="搜尋品牌名，例如：全家、火鍋、7" autocomplete="off" aria-label="搜尋品牌名">
-      <input id="bank-jump" type="number" min="1" inputmode="numeric" placeholder="跳到編號" aria-label="跳到編號">
-      <button type="button" id="bank-jump-btn">前往</button>
-      <button type="button" id="bank-all-q" aria-pressed="true">全部題目版</button>
-      <button type="button" id="bank-all-o" aria-pressed="false">全部原圖</button>
-      <span id="bank-status" aria-live="polite"></span>
-    </div>
-    <div class="bank-grid" id="bank-grid"></div>
-    <p class="bank-empty hidden" id="bank-empty">找不到符合的品牌，換個關鍵字試試，或清除搜尋看全部。</p>
   </section>
 
   <footer>
@@ -382,7 +319,7 @@ function beep(f,d,type){if(!soundOn)return;try{audioCtx=audioCtx||new (window.Au
   var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;
   g.gain.setValueAtTime(0.14,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d);
   o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
-function show(id){["screen-start","screen-game","screen-result","screen-bank"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+function show(id){["screen-start","screen-game","screen-result"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
 function segWire(id,key,parse){$(id).addEventListener("click",function(e){var btn=e.target.closest("button");if(!btn)return;
   Array.prototype.forEach.call(this.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
   settings[key]=parse(btn.dataset[key]);beep(660,0.07);});}
@@ -516,88 +453,6 @@ function finish(){
   if(acc>=70){beep(784,0.16);setTimeout(function(){beep(988,0.16);},140);setTimeout(function(){beep(1318,0.24);},280);}
 }
 
-/* ---- 題庫總覽（檢查用） ---- */
-var bankBuilt=false,bankCards=[];
-$("bank-btn").childNodes[0].textContent="📋 題庫總覽（檢查用）· 共 "+BRANDS.length+" 家";
-function setBankCard(card,revealed){
-  card.revealed=revealed;
-  var src=photoPath(card.brand.slug,revealed);
-  if(card.img.getAttribute("src")!==src)card.img.src=src;
-  card.img.alt=card.brand.name+(revealed?" 原圖（完整店面照）":" 題目版（品牌字已修除）");
-  card.state.innerHTML=revealed?"目前：<b>原圖</b> · 點照片看題目版":"目前：<b>題目版</b>（品牌字已 P 掉）· 點照片看原圖";
-  card.btnQ.setAttribute("aria-pressed",revealed?"false":"true");
-  card.btnO.setAttribute("aria-pressed",revealed?"true":"false");
-}
-function bankStatus(shown){
-  $("bank-status").textContent="顯示 "+shown+" / "+BRANDS.length+" 家";
-  $("bank-empty").classList.toggle("hidden",shown!==0);
-}
-function buildBank(){
-  if(bankBuilt)return;bankBuilt=true;
-  $("bank-count").textContent="共 "+BRANDS.length+" 家 · 編號 1–"+BRANDS.length;
-  var grid=$("bank-grid");
-  BRANDS.forEach(function(b,i){
-    var no=i+1;
-    var card=document.createElement("article");card.className="bank-card";card.id="bank-card-"+no;
-    var head=document.createElement("header");
-    var noEl=document.createElement("span");noEl.className="bank-no";noEl.textContent="#"+no;
-    var nameEl=document.createElement("span");nameEl.className="bank-name";nameEl.textContent=b.name;
-    var catEl=document.createElement("span");catEl.className="bank-cat";catEl.textContent=b.cat;
-    head.appendChild(noEl);head.appendChild(nameEl);head.appendChild(catEl);
-    var photoBtn=document.createElement("button");photoBtn.type="button";photoBtn.className="bank-photo";
-    photoBtn.setAttribute("aria-label","切換 "+b.name+" 題目版與原圖");
-    var img=document.createElement("img");img.loading="lazy";img.decoding="async";
-    var state=document.createElement("span");state.className="bank-state";
-    photoBtn.appendChild(img);photoBtn.appendChild(state);
-    var foot=document.createElement("footer");
-    var toggle=document.createElement("span");toggle.className="bank-toggle";
-    var btnQ=document.createElement("button");btnQ.type="button";btnQ.textContent="題目版";
-    var btnO=document.createElement("button");btnO.type="button";btnO.textContent="原圖";
-    toggle.appendChild(btnQ);toggle.appendChild(btnO);
-    var hint=document.createElement("span");hint.className="bank-hint";
-    hint.textContent="檢查：修圖無瑕 · 營業中 · 裝潢清楚";
-    foot.appendChild(toggle);foot.appendChild(hint);
-    card.appendChild(head);card.appendChild(photoBtn);card.appendChild(foot);
-    grid.appendChild(card);
-    var entry={brand:b,no:no,el:card,img:img,state:state,btnQ:btnQ,btnO:btnO,revealed:false,
-      searchText:(no+" "+b.name+" "+b.cat+" "+(b.aliases||[]).join(" ")).toLowerCase()};
-    bankCards.push(entry);
-    setBankCard(entry,false);
-    photoBtn.addEventListener("click",function(){setBankCard(entry,!entry.revealed);beep(600,0.05);});
-    btnQ.addEventListener("click",function(){setBankCard(entry,false);});
-    btnO.addEventListener("click",function(){setBankCard(entry,true);});
-  });
-  bankStatus(BRANDS.length);
-}
-function filterBank(){
-  var q=$("bank-search").value.trim().toLowerCase(),shown=0;
-  bankCards.forEach(function(c){
-    var hit=!q||c.searchText.indexOf(q)!==-1;
-    c.el.classList.toggle("hidden",!hit);if(hit)shown++;
-  });
-  bankStatus(shown);
-}
-$("bank-btn").addEventListener("click",function(){buildBank();show("screen-bank");beep(660,0.07);});
-$("bank-back").addEventListener("click",function(){show("screen-start");});
-$("bank-search").addEventListener("input",filterBank);
-function setAllBank(revealed){
-  bankCards.forEach(function(c){setBankCard(c,revealed);});
-  $("bank-all-q").setAttribute("aria-pressed",revealed?"false":"true");
-  $("bank-all-o").setAttribute("aria-pressed",revealed?"true":"false");
-}
-$("bank-all-q").addEventListener("click",function(){setAllBank(false);});
-$("bank-all-o").addEventListener("click",function(){setAllBank(true);});
-function jumpBank(){
-  var n=parseInt($("bank-jump").value,10);
-  if(!n||n<1||n>BRANDS.length){$("bank-status").textContent="編號請輸入 1–"+BRANDS.length;return;}
-  if($("bank-search").value){$("bank-search").value="";filterBank();}
-  var card=bankCards[n-1];
-  card.el.scrollIntoView({behavior:"smooth",block:"start"});
-  card.el.classList.add("flash");
-  setTimeout(function(){card.el.classList.remove("flash");},1800);
-}
-$("bank-jump-btn").addEventListener("click",jumpBank);
-$("bank-jump").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();jumpBank();}});
 </script>
 </body>
 </html>
